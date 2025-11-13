@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Student List</title>
+<link href="/css/view-all.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ✅ Navbar at Top -->
+<nav class="navbar">
+  <div class="nav-container">
+    <h2 class="logo">Student Management</h2>
+    <ul class="nav-links">
+    <li><a th:href="@{/student/home}">Home</a></li>
+      <li><a th:href="@{/student/student-form}">Register Student</a></li>
+      <li><a th:href="@{/student/view-all}">View Students</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- Main Card -->
+<div class="card">
+    <h1>Student List</h1>
+
+   <table>
+  <thead>
+    <tr>
+      <th>SID</th>
+      <th>Student Name</th>
+      <th>Degree</th>
+      <th>Percentage</th>
+      <th>College</th>
+      <th>Delete</th>
+      <th>Edit</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr th:each="std : ${student}">
+      <td th:text="${std.sid}"></td>
+      <td th:text="${std.sname}"></td>
+      <td th:text="${std.degree}"></td>
+      <td th:text="${std.percentage}"></td>
+      <td th:text="${std.college}"></td>
+      
+     <td>
+       <a th:href="@{/student/delete/{id}(id=${std.sid})}">
+         <button class="delete-btn">Delete</button>
+       </a>
+     </td>
+   
+     <td>
+       <a th:href="@{/student/edit-form/{id}(id=${std.sid})}">
+         <button class="edit-btn">Edit</button>
+       </a>
+     </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+</body>
+</html>

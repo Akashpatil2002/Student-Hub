@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Student Management</title>
+<link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<h1>Student Management Application</h1>
+
+<!--  <div th:insert="fragments/header::header"></div> -->
+
+<a href="student-form">Student Register</a><br>
+<a href="view-all">View Students</a>
+
+<form th:action="@{/student/search-student}" class="search-form">
+    <input type="number" name="sid" placeholder="Search Student By Id" class="search-input">
+    <input type="submit" value="Search" class="search-btn">
+</form>
+
+
+<div th:if="${student!=null}">
+    <h3>[[${student.sid}]]</h3>
+    <h3>[[${student.sname}]]</h3>
+    <h3>[[${student.degree}]]</h3>
+    <h3>[[${student.percentage}]]</h3>
+    <h3>[[${student.college}]]</h3>
+</div>
+
+
+<div th:if="${error!=null}" 
+     style="background-color:#ffe6e6; color:#b30000; padding:10px;
+            border:1px solid #b30000; border-radius:8px; width:fit-content; margin-top:10px;">
+    [[${error}]]
+</div>
+
+</body>
+</html>
